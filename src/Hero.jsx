@@ -1,4 +1,4 @@
-﻿import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect} from 'react'
 import {ArrowRight, Menu, X} from 'lucide-react'
 import {navigation, anchor, benefits} from './content'
 
@@ -14,7 +14,7 @@ export function Header(){
     return ()=>{window.removeEventListener('scroll',update);window.removeEventListener('keydown',escape)}
   },[])
   return <header><div className="wrap bar" onClick={e=>{if(e.target.closest('a')) setOpen(false)}}>
-    <a href="#home"><img className="logo" src="/netwal.svg" alt="Netwal · Integrações e soluções digitais"/></a>
+    <a href="#home"><img className="logo" src="/netwal.svg" alt="Netwal · Integração e soluções digitais"/></a>
     <button className="menu" aria-expanded={open} aria-controls="nav" aria-label="Menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
     <nav id="nav" className={open?'open':''}>{navigation.map(name=><a key={name} aria-current={active===anchor(name)?'location':undefined} href={'#'+anchor(name)}>{name}</a>)}</nav>
   </div></header>

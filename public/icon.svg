@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
-<defs><linearGradient id="ink" x1="0" x2="1"><stop stop-color="#00dbe3"/><stop offset=".48" stop-color="#218cf6"/><stop offset="1" stop-color="#7021cf"/></linearGradient></defs>
-<g fill="none" stroke="url(#ink)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-<path d="M54 57 38 73C21 90 -4 65 13 48L45 16Q60 1 75 16L102 43 M58 45 85 72Q100 87 115 72L147 40C164 23 139 -2 122 15L106 31"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="193 325 348 180"><defs>
+  <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="275" y1="361" x2="333" y2="488">
+    <stop stop-color="#00cfd4"/><stop offset="1" stop-color="#005dfb"/>
+  </linearGradient>
+  <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="313" y1="349" x2="433" y2="445">
+    <stop stop-color="#00cfd4"/><stop offset=".48" stop-color="#098df8"/><stop offset="1" stop-color="#7314fc"/>
+  </linearGradient>
+  <linearGradient id="loop" gradientUnits="userSpaceOnUse" x1="308" y1="391" x2="513" y2="442">
+    <stop stop-color="#00c3df"/><stop offset=".32" stop-color="#174bff"/><stop offset=".66" stop-color="#8110ff"/><stop offset="1" stop-color="#c400f4"/>
+  </linearGradient>
+</defs>
+<g fill="none" stroke-width="17.5" stroke-linecap="round">
+  <path stroke="url(#left)" d="M312.6 441.7 274.8 475.3C247 500 214 492.7 208.4 464.5Q204.7 449 219 433L279 365Q293 348 314 348.2"/>
+  <path stroke="url(#right)" d="M313 348.2Q331 348 345.6 361.6L430.6 444.3"/>
+  <path stroke="url(#loop)" d="M308.5 389.6 393.8 473.5C414 494.6 446.8 497.9 465.4 473L518.5 399C531.6 380 526.9 355.7 510 345.6C493.2 335.5 470 338.6 451.9 355.5L420.2 385.3"/>
 </g></svg>
