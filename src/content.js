@@ -1,6 +1,6 @@
 import { Rocket, Layers, ChartNoAxesColumnIncreasing } from 'lucide-react'
 
-export const navigation = ['Home','Soluções','Serviços','Projetos','Sobre','Conteúdo','Contato']
+export const navigation = ['Home','Serviços','Projetos','Sobre','Conteúdo','Contato']
 export const anchor = name => name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 
 export const benefits = [
