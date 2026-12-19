@@ -11,9 +11,9 @@
  nav a{padding:13px 20px;font-size:16px}
  .actions{align-items:start;flex-direction:column;gap:12px}
  .intro .btn{font-size:16px;width:270px}
- .art{width:49%}
+ .art{width:49%}~
  .copy p{width:90%}
- #solucoes a{flex-direction:column;text-align:center}
+ #beneficios a{flex-direction:column;text-align:center}
  #projetos .grid{grid-template-columns:1fr}
 }
 @media(max-width:760px){
@@ -28,11 +28,11 @@
  .wave{width:110%;height:52%;top:auto;bottom:15%;mask-image:linear-gradient(transparent,black 37% 68%,transparent)}
  .grid,.split{grid-template-columns:1fr}
  .split{gap:28px}
- #solucoes a{flex-direction:row;text-align:left;padding:18px 24px;justify-content:flex-start;gap:20px;border-radius:18px}
- #solucoes br{display:none}
- #solucoes br+span:before{content:' '}
- #solucoes svg{width:38px;flex:none}
- #solucoes{gap:12px}
+ #beneficios a{flex-direction:row;text-align:left;padding:18px 24px;justify-content:flex-start;gap:20px;border-radius:18px}
+ #beneficios br{display:none}
+ #beneficios br+span:before{content:' '}
+ #beneficios svg{width:38px;flex:none}
+ #beneficios{gap:12px}
  .logo{width:155px}
  footer a{font-size:13px}
  .channels{max-width:none}

@@ -1,6 +1,6 @@
 import { Rocket, Layers, ChartNoAxesColumnIncreasing } from 'lucide-react'
 
-export const navigation = ['Home','Serviços','Projetos','Sobre','Conteúdo','Contato']
+export const navigation = ['Home','Serviços','Projetos','Sobre','Conteúdo','Contato','Soluções']
 export const anchor = name => name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 
 export const benefits = [
@@ -9,13 +9,13 @@ export const benefits = [
   [ChartNoAxesColumnIncreasing,'Resultados','reais',3],
 ]
 export const services = [
-  ['Sites e landing pages','Apresente sua empresa, organize seu catálogo e facilite o primeiro contato. O projeto inclui estrutura de páginas, design responsivo e desenvolvimento.'],
-  ['Sistemas sob medida','Centralize pedidos, cadastros e tarefas em um painel adaptado à rotina da equipe, com telas e permissões para cada função.'],
-  ['Integrações e automação','Conecte ferramentas que sua equipe já usa. Um pedido pode atualizar o estoque e avisar o atendimento sem precisar digitar os dados de novo.'],
-  ['Painéis de indicadores','Reúna dados de diferentes fontes em gráficos e relatórios. Acompanhe vendas, prazos ou conversões por período.'],
+  ['Evolução de sistemas existentes','Melhorias em sistemas que a empresa já utiliza, com novas funcionalidades, integrações, automações e relatórios.'],
+  ['Desenvolvimento sob medida','Criação de sistemas, plataformas e aplicativos para necessidades que as ferramentas prontas não atendem.'],
+  ['Integração e automação','Conexão entre sistemas, automatização de tarefas e aplicação de inteligência artificial em processos.'],
+  ['Gestão e inteligência','Organização de informações, indicadores, análises e ferramentas para apoiar decisões.']
 ]
 export const projects = [
-  ['Clínica','Agenda digital','O paciente consulta as especialidades, escolhe um horário livre e recebe a confirmação.',0],
+  ['Clínica','Agenda digital','O paciente consulta as especialidades, escolhe um horário livre e recebe a confirmação.',1],
   ['Comércio','Pedidos integrados','Uma venda na loja virtual atualiza o estoque e cria uma tarefa de separação.',2],
   ['Operações','Painel de entregas','A equipe identifica atrasos por região e acompanha as entregas do dia.',3],
 ]

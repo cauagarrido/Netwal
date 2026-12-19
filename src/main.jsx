@@ -1,9 +1,11 @@
-﻿import React,{useState,useEffect} from 'react'
+import React,{useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowUpRight, Plus, Instagram, MessageCircle} from 'lucide-react'
 import '@fontsource-variable/plus-jakarta-sans'
 import './styles.css'
 import './mobile.css'
+import './journey.css'
+import Journey from './Journey'
 import {Header, Hero} from './Hero'
 import {services,projects,guides} from './content'
 
@@ -41,7 +43,7 @@ function Contact({selected}){
   </section>
 }
 
-function App(){
+function Home(){
   const [current,choose]=useState(0)
   const [faq,toggle]=useState(-1)
   const [selected,select]=useState(-1)
@@ -63,12 +65,27 @@ function App(){
     </div></section>
     <section id="sobre"><div className="wrap split">
       <div><small>Sobre a Netwal</small><h2>Tecnologia e estratégia para o seu negócio</h2></div>
-      <p>A Netwal desenvolve soluções digitais para aproximar empresas de seus clientes e simplificar o trabalho das equipes. Começamos pela rotina de quem vai usar a solução, da primeira visita ao site até a gestão dos pedidos.</p>
+      <p>A Netwal integra sistemas, desenvolve soluções sob medida e automatiza processos para tornar empresas mais eficientes. Também aprimoramos as ferramentas que sua equipe já utiliza e organizamos dados em indicadores para apoiar decisões.</p>
     </div></section>
     <section id="conteudo"><div className="wrap split"><div><small>Conteúdo</small><h2>Antes de começar</h2></div><Accordion items={guides} current={faq} toggle={toggle}/></div></section>
     <Contact selected={selected}/>
   </main><footer className="wrap bar"><img className="logo" src="/netwal.svg" alt="Netwal"/><a href="#home">Voltar ao topo ↑</a></footer></>
 }
+function App(){
+  const [hash,setHash]=useState(window.location.hash)
+  const journey=['#solucoes','#diagnostico'].includes(hash)
+  useEffect(()=>{
+    const update=()=>setHash(window.location.hash)
+    window.addEventListener('hashchange',update)
+    return ()=>window.removeEventListener('hashchange',update)
+  },[])
+  useEffect(()=>{
+    if(journey || hash==='#home') window.scrollTo({top:0,behavior:'instant'})
+    else if(hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  },[hash,journey])
+  return journey?<Journey page={hash}/>:<Home/>
+}
+
 createRoot(document.getElementById('root')).render(<App/>)
 
 

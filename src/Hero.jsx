@@ -6,7 +6,10 @@ export function Header(){
   const [open,setOpen]=useState(false)
   const [active,setActive]=useState('home')
   useEffect(()=>{
-    const update=()=>setActive(navigation.map(anchor).filter(id=>document.getElementById(id).getBoundingClientRect().top<=window.innerHeight*.35).pop()||'home')
+    const sections = navigation.map(name => document.getElementById(anchor(name))).filter(Boolean)
+    const update = () => setActive(sections.findLast(section =>
+      section.getBoundingClientRect().top <= window.innerHeight * .35
+    )?.id || 'home')
     const escape=e=>{if(e.key==='Escape') setOpen(false)}
     window.addEventListener('scroll',update)
     window.addEventListener('keydown',escape)
@@ -32,13 +35,16 @@ export function Hero({choose}){
     <div className="wrap">
       <div className="intro">
         <div className="copy">
-          <h1>Soluções digitais<br/>para impulsionar<br/>o seu negócio</h1>
-          <p>Tecnologia, estratégia e criatividade para conectar sua marca, otimizar processos, atrair clientes e gerar resultados reais.</p>
-          <div className="actions"><a className="btn" href="#contato">Solicite uma proposta <ArrowRight size={21}/></a><a className="btn outline" href="#solucoes">Conheça nossas soluções</a></div>
+          <h1>Seu negócio pode ir além. <span>A tecnologia pode levar você até lá.</span></h1>
+          <p>Integramos sistemas, desenvolvemos soluções e automatizamos processos para tornar empresas mais eficientes.</p>
+          <div className="actions">
+            <a className="btn" href="#solucoes">Conheça nossas soluções <ArrowRight size={19}/></a>
+            <a className="btn outline" href="#diagnostico">Descubra o que sua empresa precisa</a>
+          </div>
         </div>
         <div className="art"><img src="/notebook.webp" alt="Notebook com gráfico de crescimento" fetchPriority="high"/></div>
       </div>
-      <div id="solucoes" className="grid">
+      <div id="beneficios" className="grid">
         {benefits.map(([Icon,a,b,i])=><a key={a} href="#servicos" onClick={()=>choose(i)}><Icon strokeWidth={1.85}/><strong>{a}<br/><span>{b}</span></strong></a>)}
       </div>
     </div>
