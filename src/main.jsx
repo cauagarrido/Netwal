@@ -61,7 +61,7 @@ function Home(){
       <Accordion items={services} current={current} toggle={choose} onSelect={select}/>
     </div></section>
     <section id="aplicacoes"><div className="wrap"><small>Aplicações</small><h2>Tecnologia aplicada às necessidades de cada negócio.</h2>
-      <div className="grid applications">{projects.map(([sector,title,desc],i)=>{const Icon=[Stethoscope,ShoppingCart,Truck][i];return <article key={title}><img src={'/aplicacao-'+i+'.webp'} alt={['Exemplo ilustrativo de agenda de clínica','Exemplo ilustrativo de loja online','Exemplo ilustrativo de gestão de entregas'][i]}/><small><Icon size={23}/>{sector}</small><h3>{title}</h3><p>{desc}</p><a href="#solucoes">Conheça as soluções <ArrowUpRight size={18}/></a></article>})}</div>
+      <div className="grid applications">{projects.map(([sector,title,desc],i)=>{const Icon=[Stethoscope,ShoppingCart,Truck][i];return <article key={title}><img src={'/aplicacao-'+i+'.webp'} srcSet={`/aplicacao-${i}-360.webp 360w, /aplicacao-${i}-720.webp 720w, /aplicacao-${i}-1200.webp 1200w`} sizes="(max-width: 760px) calc(88vw - 48px), (max-width: 1240px) calc((88vw - 180px) / 3), 328px" width={720} height={497} decoding="async" loading="lazy" alt={['Exemplo ilustrativo de agenda de clínica','Exemplo ilustrativo de loja online','Exemplo ilustrativo de gestão de entregas'][i]}/><small><Icon size={23}/>{sector}</small><h3>{title}</h3><p>{desc}</p><a href="#solucoes">Conheça as soluções <ArrowUpRight size={18}/></a></article>})}</div>
     </div></section>
     <section id="sobre"><div className="wrap split">
       <div><small>Sobre a Netwal</small><h2>Tecnologia que faz sentido para o seu negócio.</h2></div>
