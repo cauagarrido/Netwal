@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useRef} from 'react'
-import {ArrowLeft,ArrowRight,Layers,Workflow,ChartColumn,CodeXml,CircleCheck,MessageCircle} from 'lucide-react'
+import {ArrowLeft,ArrowRight,Layers,Workflow,ChartColumn,CodeXml,CircleCheck,MessageCircle,Target,Download,RefreshCw} from 'lucide-react'
 import {questions,diagnose} from './diagnosis'
 
 import {services} from './content'
@@ -22,22 +22,16 @@ function Solutions(){
 
 function Result({answers,restart}){
   const {category,title,summary,ideas,next,extra,message}=diagnose(answers)
-  const phone=import.meta.env.VITE_WHATSAPP?.replace(/\D/g,'')
+  const phone='5571999103031'
   return <div className="result">
     <div className="center"><CircleCheck size={44}/><small>Seu diagnóstico está pronto</small>
       <h1>{title}</h1><p>{category}</p>
     </div>
-    <h2>O que identificamos</h2><p>{summary}</p>
-    <h2>Soluções que podem ajudar</h2><ul>{ideas.map(item=><li key={item}>{item}</li>)}</ul>
+    <h2 className="result-heading"><Target/>O que identificamos</h2><p>{summary}</p>
+    <h2 className="result-heading"><Layers/>Soluções recomendadas</h2><ul>{ideas.map(item=><li key={item}>{item}</li>)}</ul>
     {!!extra.length&&<p><strong>Também vale avaliar</strong> · {extra.join(' e ')}</p>}
-    <div className="next"><h2>Próximo passo</h2><p>{next}</p></div>
-    <details><summary>Conferir respostas e mensagem</summary><p>{message}</p></details>
-    {phone?<a className="btn" target="_blank" rel="noopener noreferrer" href={'https://wa.me/'+phone+'?text='+encodeURIComponent(message)}><MessageCircle/>Quero conversar com a Netwal</a>:
-      <>
-        <button className="btn pending" disabled><MessageCircle/>Quero conversar com a Netwal <span>Em breve</span></button>
-        <a className="restart download" download="Diagnostico-Netwal.txt" href={'data:text/plain;charset=utf-8,'+encodeURIComponent(message)}>Baixar meu diagnóstico</a>
-      </>}
-    <button className="restart" onClick={restart}>Refazer diagnóstico</button>
+    <div className="next next-contact"><div><small>Próximos passos</small><h2>Fale conosco e descubra como aplicar essas soluções no seu negócio.</h2></div><a className="btn" target="_blank" rel="noopener noreferrer" href={'https://wa.me/'+phone+'?text='+encodeURIComponent(message)}><MessageCircle/>Conversar com a Netwal <ArrowRight size={18}/></a></div>
+    <div className="result-actions"><a className="restart" download="Diagnostico-Netwal.txt" href={'data:text/plain;charset=utf-8,'+encodeURIComponent(message)}><Download/>Baixar meu diagnóstico</a><button className="restart" onClick={restart}><RefreshCw/>Refazer diagnóstico</button></div>
   </div>
 }
 

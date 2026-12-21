@@ -35,3 +35,16 @@
 .download{display:block;text-align:center;text-decoration:underline}
 @media(max-width:960px){.intro .btn{width:min(100%,350px)}.prompt{flex-direction:column;gap:20px;text-align:center}}
 @media(max-width:760px){.copy h1{font-size:clamp(30px,8.6vw,44px)}.areas{grid-template-columns:1fr}.journey-body{margin-top:16px}.prompt{padding:22px}.journey .btn{padding:12px 16px;font-size:15px}.quiz label{padding:12px}.quiz{padding:18px}.journey p,.journey li{font-size:16px}}
+nav a.nav-solutions{background:var(--accent);color:white;border-radius:10px;padding:10px 16px}
+.applications article{overflow:hidden}
+.applications article>img{width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:16px;margin-bottom:20px}
+.applications small{display:flex;align-items:center;gap:9px}
+.result-heading{display:flex;align-items:center;gap:14px}
+.result-heading svg{box-sizing:content-box;padding:12px;border-radius:12px;background:var(--ice);color:var(--accent);flex-shrink:0}
+.next-contact{display:flex;align-items:center;gap:22px}
+.result .next-contact .btn{width:auto;margin:0;flex-shrink:1}
+.next-contact h2{color:var(--ink);margin:8px 0 0}
+.result-actions{display:flex;gap:18px}
+.result-actions .restart{display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
+.channel{overflow-wrap:anywhere}
+@media(max-width:760px){.next-contact{flex-direction:column;align-items:stretch}.result-actions{flex-direction:column;gap:22px}.channel{font-size:14px}}

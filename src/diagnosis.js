@@ -66,7 +66,7 @@ export function diagnose(answers){
   const extra=others.filter(key=>scores[key]>=3).slice(0,2).map(key=>results[key][0])
   const message=['Olá, Netwal! Quero conversar sobre meu diagnóstico.', ...questions.map(([q,options],i)=>
     q+'\n'+(answers[i].map(j=>options[j][0]).join('; ')||'Sem resposta')),
-    'Diagnóstico: '+category+' — '+title, extra.length?'Também avaliar: '+extra.join(', '):'', 'Próximo passo: '+next
+    'Diagnóstico: '+category+' — '+title, extra.length?'Também avaliar: '+extra.join(', '):'', 'Próximo passo: Conversar com a Netwal sobre como aplicar essas soluções no meu negócio.'
   ].filter(Boolean).join('\n\n')
   return {category,title,summary,ideas,next,extra,message}
 }
